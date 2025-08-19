@@ -1,1 +1,27 @@
 
+
+/*Registration Screen*/
+
+.registration {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+body {
+    background-image: url('./assets/img/zF6lPwM4bTN4Hk8lYVMHZg.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed;
+}
+
+/*Header*/
+
+
+
+.hidden {
+    display: none;
+}
