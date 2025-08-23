@@ -1,4 +1,12 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
+ul {
+    list-style-type: none;
+}
 
 /*Registration Screen*/
 
@@ -20,6 +28,71 @@ body {
 
 /*Header*/
 
+header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid;
+}
+
+.header-icons ul {
+    display: flex;
+    gap: 10px;
+}
+
+.mainScreen-start {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+}
+
+.mainAvatar {
+    width: 320px;
+    height: 450px;
+    border-radius: 1%;
+}
+
+.AvatarImage {
+    width: 200px ;
+    height: 300px;
+}
+.popup-overlay {
+    align-items: center;
+    background-color: #fff9;
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100vw;
+}
+
+
+.popup {
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 600px;
+    position: relative;
+    border-radius: 8px;
+    background-color: white;
+    
+}
+
+.popup-top {
+    display: flex;
+    margin-bottom: 20px;
+    justify-content: space-between;
+}
+
+.avatar-options {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+
+}
 
 
 .hidden {
