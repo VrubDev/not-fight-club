@@ -11,6 +11,7 @@ const popupOverlay = document.querySelector(".popup-overlay");
 const nameInput = document.querySelector(".nameInput");
 const characterForm = document.querySelector(".characterForm");
 const startBattle = document.querySelector(".startBattle");
+const homeIcon = document.querySelector(".home-icon");
 const userIcon = document.querySelector(".user-icon");
 const settingsIcon = document.querySelector(".settings-icon");
 const mainScreenStart = document.querySelector(".mainScreen-start");
@@ -51,8 +52,12 @@ userIcon.addEventListener('click', function (event) {
     mainScreenStart.classList.add('hidden');
     settingsScreen.classList.add('hidden');
     characterScreen.classList.remove('hidden');
+homeIcon.addEventListener("click", function (event) {
+  HideElement(settingsScreen);
+  HideElement(characterScreen);
+  ShowElement(mainScreenStart);
 
-    headerTitle.innerHTML = "Character";
+  headerTitle.innerHTML = "Main";
 });
 
 settingsIcon.addEventListener('click', function (event) {
