@@ -382,29 +382,74 @@ header {
     0 0 15px rgba(255, 255, 255, 0.1);
 }
 
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
 
 .popup {
-    margin: 15% auto;
-    padding: 20px;
-    border: 1px solid #888;
-    width: 80%;
-    max-width: 600px;
-    position: relative;
-    border-radius: 8px;
-    background-color: white;
-    
+  padding: 30px;
+  border: 1px solid #c1b181;
+  width: 90%;
+  max-width: 1050px;
+  border-radius: 4px;
+  background: rgba(18, 18, 18, 0.95);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+  color: #f2e9c1;
 }
 
 .popup-top {
-    display: flex;
-    margin-bottom: 20px;
-    justify-content: space-between;
+  display: flex;
+  margin-bottom: 30px;
+  justify-content: space-between;
+}
+
+.popup-top h3 {
+  font-family: "Cinzel Decorative", serif;
+  color: #f2e9c1;
+  font-size: 1.2rem;
+}
+
+.close-button {
+  font-size: 1.8rem;
+  color: rgba(242, 233, 193, 0.6);
+  cursor: pointer;
+}
+
+.close-button:hover {
+  color: #ff4d4d;
+}
+
+.AvatarImage {
+  width: 210px;
+  height: 310px;
+  object-fit: cover;
+  border: 1px solid rgba(193, 177, 129, 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.AvatarImage:hover {
+  transform: translateY(-4px);
+  border-color: #ff4d4d;
+  box-shadow: 0 0 12px rgba(158, 27, 27, 0.6);
 }
 
 .avatar-options {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
 
 }
 
