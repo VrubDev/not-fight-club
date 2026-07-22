@@ -291,28 +291,95 @@ header {
   align-items: center;
   height: calc(100vh - 60px);
 }
+
+/* Character Screen */
+
+.character-screen {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 70px);
+  padding: 20px;
+}
+
+.character-screen > div:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(15, 15, 15, 0.75);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(193, 177, 129, 0.3);
+  padding: 30px 40px;
+  border-radius: 4px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+  text-align: center;
+}
+
+#playerName {
+  font-family: "Cinzel Decorative", serif;
+  font-size: 1rem;
+  color: #f2e9c1;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(242, 233, 193, 0.3);
 }
 
 .mainAvatar {
-    width: 320px;
-    height: 450px;
-    border-radius: 1%;
+  width: 260px;
+  height: 370px;
+  object-fit: cover;
+  border: 2px solid #c1b181;
+  border-radius: 2px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+  margin-bottom: 20px;
 }
 
-.AvatarImage {
-    width: 200px ;
-    height: 300px;
+.stats {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 20px;
+  font-family: "Cinzel", serif;
+  font-size: 1.1rem;
+  color: #f2e9c1;
 }
-.popup-overlay {
-    align-items: center;
-    background-color: #fff9;
-    display: flex;
-    height: 100vh;
-    justify-content: center;
-    left: 0;
-    position: absolute;
-    top: 0;
-    width: 100vw;
+
+.stats p {
+  margin: 0;
+}
+
+#wins {
+  color: #4dff88;
+  font-weight: bold;
+}
+
+#losses {
+  color: #ff4d4d;
+  font-weight: bold;
+}
+
+.editAvatar-button {
+  background: linear-gradient(to bottom, #2a2a2a, #121212);
+  border: 1px solid #c1b181;
+  color: #f2e9c1;
+  font-family: "Cinzel", serif;
+  font-size: 0.9rem;
+  padding: 10px 25px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.editAvatar-button:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 25px rgba(193, 177, 129, 0.3),
+    0 0 15px rgba(255, 255, 255, 0.1);
 }
 
 
