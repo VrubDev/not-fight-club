@@ -174,6 +174,18 @@ h1 {
 
 /*Header*/
 
+.background-blur {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 10, 10, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 1;
+  pointer-events: none;
+}
+
 header {
   position: relative;
   z-index: 2;
@@ -224,13 +236,61 @@ header {
 .header-icons img:active {
   transform: translateY(0) scale(1);
 }
+
+.startBattle {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1a0f0f 0%, #0a0505 100%);
+  border: 2px solid #c1b181;
+  color: #f2e9c1;
+
+  font-family: "Cinzel", serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.8),
+    inset 0 0 15px rgba(193, 177, 129, 0.1);
+  outline: none;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.startBattle:hover {
+  transform: scale(1.08);
+  border-color: #9e1b1b;
+  color: #ff4d4d;
+
+  box-shadow:
+    0 15px 40px rgba(158, 27, 27, 0.6),
+    inset 0 0 20px rgba(255, 77, 77, 0.4);
+
+  text-shadow:
+    0 0 8px rgba(255, 77, 77, 0.9),
+    0 0 15px rgba(158, 27, 27, 0.6);
+}
+
+.startBattle:active {
+  transform: scale(0.96);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.9);
 }
 
 .mainScreen-start {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 90vh;
+  position: relative;
+  z-index: 2;
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 60px);
+}
 }
 
 .mainAvatar {
