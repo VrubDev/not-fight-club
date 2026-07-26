@@ -450,9 +450,107 @@ header {
   flex-wrap: wrap;
 }
 
+/* Settings Screen */
 
+.settings-screen {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 70px);
+  padding: 20px;
 }
 
+.settings-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 500px;
+  background: rgba(15, 15, 15, 0.75);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(193, 177, 129, 0.3);
+  padding: 40px;
+  border-radius: 4px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+  color: #f2e9c1;
+  text-align: center;
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.settings-label {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1rem;
+  color: rgba(242, 233, 193, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.settings-playerNameSpan {
+  font-family: "Cinzel", serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+.settings-playerNameInput {
+  width: 280px;
+  padding: 10px 15px;
+  background: rgba(5, 5, 5, 0.8);
+  border: 1px solid rgba(193, 177, 129, 0.5);
+  border-radius: 2px;
+  color: #ffffff;
+  font-family: "Cinzel", serif;
+  font-size: 1.1rem;
+  text-align: center;
+  outline: none;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
+  transition: all 0.3s ease;
+}
+
+.settings-playerNameInput:focus {
+  border-color: #f2e9c1;
+  box-shadow: 0 0 12px rgba(242, 233, 193, 0.3);
+}
+
+.settings-actions {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.settings-editButton,
+.settings-saveButton {
+  background: linear-gradient(to bottom, #2a2a2a, #121212);
+  border: 1px solid #c1b181;
+  color: #f2e9c1;
+  font-family: "Cinzel", serif;
+  font-size: 0.95rem;
+  padding: 10px 35px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.settings-editButton:hover,
+.settings-saveButton:hover {
+  border-color: #ff4d4d;
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(158, 27, 27, 0.5);
+  transform: translateY(-2px);
+}
 
 .hidden {
   display: none;
