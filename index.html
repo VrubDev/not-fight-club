@@ -1,98 +1,147 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Not Fight Club</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./style.css">
-</head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
 
-<body>
+  <body>
     <div class="registration">
-        <div class="vignette"></div>
-        <div class="form-container">
-            <h1>Create your Character</h1>
-            <div class="input-group">
-                <label class="input-label" for="name">Character name</label>
-                <input class="nameInput" type="text" placeholder="Enter name..." id="name">
-            </div>
-            <button class="characterForm" type="submit">Create Character</button></div>
-            <footer class="start-screen-footer">
-                <p>Inspired by Clair Obscur: Expedition 33. Spoiler-free experience.</p>
-                <p class="disclaimer">All rights belong to Sandfall Interactive. Made for educational purposes.</p>
-            </footer>
+      <div class="vignette"></div>
+      <div class="form-container">
+        <h1>Create your Character</h1>
+        <div class="input-group">
+          <label class="input-label" for="name">Character name</label>
+          <input
+            class="nameInput"
+            type="text"
+            placeholder="Enter name..."
+            id="name"
+          />
         </div>
-
-    <div class="mainScreen hidden">
-        <header>
-            <div class="header-title">Main</div>
-            <div class="header-icons">
-                <ul>
-                    <li><img class="home-icon" src="./assets/icon/free-icon-home-4211162.png" alt="Icon"></li>
-                    <li><img class="user-icon" src="./assets/icon/free-icon-user-456283.png" alt="Icon"></li>
-                    <li><img class="settings-icon" src="./assets/icon/free-icon-settings-126472.png" alt="Icon"></li>
-                </ul>
-            </div>
-        </header>
-        <main>
-            <div class="mainScreen-start">
-                <button class="startBattle">Fight</button>
-            </div>
-            <div class="character-screen hidden">
-                <div>
-                    <h2 id="playerName">Имя игрока</h2>
-                    <img class="mainAvatar" src="./assets/img/avatar/98f72ac4505189e5e644030762637231.jpg" alt="Аватар">
-                    <div class="stats">
-                        <p>Победы: <span id="wins">0</span></p>
-                        <p>Поражения: <span id="losses">0</span></p>
-                    </div>
-                    <button class="editAvatar-button">Change avatar</button>
-                </div>
-
-
-                <div class="popup-overlay hidden">
-
-                    <div class="popup">
-                        <div class="popup-top">
-                            <h3>Сhoose your new avatar!</h3>
-                            <span class="close-button">&times;</span>
-                        </div>
-
-                        <div class="avatar-options">
-                            <img class="AvatarImage" src="./assets/img/avatar/8be8a5394370adec8da50302123432b1.jpg"
-                                alt="Avatar 1" onclick="selectAvatar('avatar11.jpg')">
-                            <img class="AvatarImage" src="./assets/img/avatar/98f72ac4505189e5e644030762637231.jpg"
-                                alt="Avatar 2" onclick="selectAvatar('avatar22.png')">
-                            <img class="AvatarImage" src="./assets/img/avatar/e98a137a386c5aabcd5bf7dc90f26e15.jpg"
-                                alt="Avatar 3">
-                            <img class="AvatarImage" src="./assets/img/avatar/f21d2e4162567f2f160197d377c5d948.jpg"
-                                alt="Avatar 4">
-                        </div>
-                    </div>
-                </div>
-
-
-            </div>
-
-            <div class="settings-screen hidden">
-                <span> Player Name:</span>
-                <span class="settings-playerNameSpan"></span>
-                <input type="text" name="settings-playerName" class="settings-playerNameInput hidden"></span>
-                <button class="settings-editButton">Edit</button>
-                <button class="settings-saveButton hidden">Save</button>
-            </div>
-        </main>
+        <button class="characterForm" type="submit">Create Character</button>
+      </div>
+      <footer class="start-screen-footer">
+        <p>Inspired by Clair Obscur: Expedition 33. Spoiler-free experience.</p>
+        <p class="disclaimer">
+          All rights belong to Sandfall Interactive. Made for educational
+          purposes.
+        </p>
+      </footer>
     </div>
 
+    <div class="mainScreen hidden">
+      <div class="background-blur"></div>
+      <header>
+        <div class="header-title">Main</div>
+        <div class="header-icons">
+          <ul>
+            <li>
+              <img
+                class="home-icon"
+                src="./assets/icon/free-icon-home-4211162.png"
+                alt="Icon"
+              />
+            </li>
+            <li>
+              <img
+                class="user-icon"
+                src="./assets/icon/free-icon-user-456283.png"
+                alt="Icon"
+              />
+            </li>
+            <li>
+              <img
+                class="settings-icon"
+                src="./assets/icon/free-icon-settings-126472.png"
+                alt="Icon"
+              />
+            </li>
+          </ul>
+        </div>
+      </header>
+      <main>
+        <div class="mainScreen-start">
+          <button class="startBattle">Fight!</button>
+        </div>
+        <div class="battle-screen"></div>
+        <div class="character-screen hidden">
+          <div>
+            <h2 id="playerName">Character name</h2>
+            <img
+              class="mainAvatar"
+              src="./assets/img/avatar/98f72ac4505189e5e644030762637231.jpg"
+              alt="Аватар"
+            />
+            <div class="stats">
+              <p>Wins: <span id="wins">0</span></p>
+              <p>Losses: <span id="losses">0</span></p>
+            </div>
+            <button class="editAvatar-button">Change avatar</button>
+          </div>
 
+          <div class="popup-overlay hidden">
+            <div class="popup">
+              <div class="popup-top">
+                <h3>Сhoose your new avatar!</h3>
+                <span class="close-button">&times;</span>
+              </div>
 
+              <div class="avatar-options">
+                <img
+                  class="AvatarImage"
+                  src="./assets/img/avatar/8be8a5394370adec8da50302123432b1.jpg"
+                  alt="Avatar 1"
+                  onclick="selectAvatar('avatar11.jpg')"
+                />
+                <img
+                  class="AvatarImage"
+                  src="./assets/img/avatar/98f72ac4505189e5e644030762637231.jpg"
+                  alt="Avatar 2"
+                  onclick="selectAvatar('avatar22.png')"
+                />
+                <img
+                  class="AvatarImage"
+                  src="./assets/img/avatar/e98a137a386c5aabcd5bf7dc90f26e15.jpg"
+                  alt="Avatar 3"
+                />
+                <img
+                  class="AvatarImage"
+                  src="./assets/img/avatar/f21d2e4162567f2f160197d377c5d948.jpg"
+                  alt="Avatar 4"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
 
+        <div class="settings-screen hidden">
+          <div class="settings-card">
+            <div class="settings-field">
+              <label class="settings-label">Player Name:</label>
+              <span class="settings-playerNameSpan"></span>
+              <input
+                type="text"
+                name="settings-playerName"
+                class="settings-playerNameInput hidden"
+              />
+            </div>
+            <div class="settings-actions">
+              <button class="settings-editButton">Edit</button>
+              <button class="settings-saveButton hidden">Save</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
     <script src="./index.js"></script>
-
-</body>
-
+  </body>
 </html>
