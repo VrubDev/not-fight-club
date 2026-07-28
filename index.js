@@ -32,6 +32,35 @@ const settingsPlayerNameInput = document.querySelector(
 const settingsEditButton = document.querySelector(".settings-editButton");
 const settingsSaveButton = document.querySelector(".settings-saveButton");
 
+const OPPONENTS = [
+  {
+    name: "Ceramic Chevaliere",
+    avatar: "./assets/img/chevaliere.jpg",
+    maxHp: 90,
+    baseDamage: 15,
+    attackZonesCount: 1,
+    defenseZonesCount: 2,
+    profileText: "Duelist (2 Attack, 1 Defense)"
+  },
+  {
+    name: "Mime",
+    avatar: "./assets/img/mime.jpg",
+    maxHp: 90,
+    baseDamage: 18,
+    attackZonesCount: 2,
+    defenseZonesCount: 1,
+    profileText: "Tank (1 Attack, 2 Defense)"
+  },
+  {
+    name: "Simon",
+    avatar: "./assets/img/simon.jpg",
+    maxHp: 150,
+    baseDamage: 20,
+    attackZonesCount: 1,
+    defenseZonesCount: 2,
+    profileText: "Berserker (1 Attack, 2 Defense)"
+  }
+];
 function updatePlayerNameDisplays(name) {
   if (playerNameHeading) {
     playerNameHeading.textContent = name;
