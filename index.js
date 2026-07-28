@@ -59,8 +59,6 @@ characterForm.addEventListener("click", function (event) {
   localStorage.setItem(localStoragePlayerName, characterName);
   updatePlayerNameDisplays(characterName);
 
-  alert(`Персонаж "${characterName}" успешно создан!`);
-
   creationScreen.classList.add("hidden");
   mainScreen.classList.remove("hidden");
 });
