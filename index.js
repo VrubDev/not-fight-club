@@ -1,12 +1,14 @@
 "use strict";
 
 const localStoragePlayerName = "characterName";
+const localStoragePlayerAvatar = "characterAvatar";
 
 const creationScreen = document.querySelector(".registration");
 const mainScreen = document.querySelector(".mainScreen");
 const characterScreen = document.querySelector(".character-screen");
 const settingsScreen = document.querySelector(".settings-screen");
 const popupOverlay = document.querySelector(".popup-overlay");
+const closeButton = document.querySelector(".close-button");
 
 const nameInput = document.querySelector(".nameInput");
 const characterForm = document.querySelector(".characterForm");
@@ -19,6 +21,8 @@ const headerTitle = document.querySelector(".header-title");
 const editAvatarButton = document.querySelector(".editAvatar-button");
 
 const playerNameHeading = document.querySelector("#playerName");
+const mainAvatar = document.querySelector(".mainAvatar");
+const avatarImages = document.querySelectorAll(".AvatarImage");
 const settingsPlayerNameSpan = document.querySelector(
   ".settings-playerNameSpan",
 );
@@ -43,6 +47,11 @@ function init() {
     updatePlayerNameDisplays(savedName);
     creationScreen.classList.add("hidden");
     mainScreen.classList.remove("hidden");
+  }
+
+  const savedAvatar = localStorage.getItem(localStoragePlayerAvatar);
+  if (savedAvatar && mainAvatar) {
+    mainAvatar.src = savedAvatar;
   }
 }
 
@@ -136,6 +145,23 @@ editAvatarButton.addEventListener("click", function (event) {
   ShowElement(popupOverlay);
 });
 
+if (closeButton) {
+  closeButton.addEventListener("click", function () {
+    HideElement(popupOverlay);
+  });
+}
+
+avatarImages.forEach(function (avatarImg) {
+  avatarImg.addEventListener("click", function () {
+    const selectedSrc = avatarImg.getAttribute("src");
+    if (mainAvatar && selectedSrc) {
+      mainAvatar.src = selectedSrc;
+      localStorage.setItem(localStoragePlayerAvatar, selectedSrc);
+    }
+    HideElement(popupOverlay);
+  });
+});
+
 function HideElement(element) {
   element.classList.add("hidden");
 }
@@ -143,4 +169,5 @@ function HideElement(element) {
 function ShowElement(element) {
   element.classList.remove("hidden");
 }
+
 
