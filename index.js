@@ -18,6 +18,7 @@ const mainScreenStart = document.querySelector(".mainScreen-start");
 const headerTitle = document.querySelector(".header-title");
 const editAvatarButton = document.querySelector(".editAvatar-button");
 
+const playerNameHeading = document.querySelector("#playerName");
 const settingsPlayerNameSpan = document.querySelector(
   ".settings-playerNameSpan",
 );
@@ -26,6 +27,26 @@ const settingsPlayerNameInput = document.querySelector(
 );
 const settingsEditButton = document.querySelector(".settings-editButton");
 const settingsSaveButton = document.querySelector(".settings-saveButton");
+
+function updatePlayerNameDisplays(name) {
+  if (playerNameHeading) {
+    playerNameHeading.textContent = name;
+  }
+  if (settingsPlayerNameSpan) {
+    settingsPlayerNameSpan.textContent = name;
+  }
+}
+
+function init() {
+  const savedName = localStorage.getItem(localStoragePlayerName);
+  if (savedName) {
+    updatePlayerNameDisplays(savedName);
+    creationScreen.classList.add("hidden");
+    mainScreen.classList.remove("hidden");
+  }
+}
+
+init();
 
 characterForm.addEventListener("click", function (event) {
   const characterName = nameInput.value.trim();
@@ -36,6 +57,7 @@ characterForm.addEventListener("click", function (event) {
   }
 
   localStorage.setItem(localStoragePlayerName, characterName);
+  updatePlayerNameDisplays(characterName);
 
   alert(`Персонаж "${characterName}" успешно создан!`);
 
@@ -61,6 +83,11 @@ userIcon.addEventListener("click", function (event) {
   characterScreen.classList.remove("hidden");
 
   headerTitle.innerHTML = "Character";
+
+  var playerName = localStorage.getItem(localStoragePlayerName);
+  if (playerName) {
+    updatePlayerNameDisplays(playerName);
+  }
 });
 
 settingsIcon.addEventListener("click", function (event) {
@@ -71,8 +98,9 @@ settingsIcon.addEventListener("click", function (event) {
   headerTitle.innerHTML = "Settings";
 
   var playerName = localStorage.getItem(localStoragePlayerName);
-
-  settingsPlayerNameSpan.innerHTML = playerName;
+  if (playerName) {
+    updatePlayerNameDisplays(playerName);
+  }
 });
 
 settingsEditButton.addEventListener("click", function (event) {
@@ -84,21 +112,26 @@ settingsEditButton.addEventListener("click", function (event) {
 
   var playerName = localStorage.getItem(localStoragePlayerName);
 
-  settingsPlayerNameInput.value = playerName;
+  settingsPlayerNameInput.value = playerName || "";
 });
 
 settingsSaveButton.addEventListener("click", function (event) {
+  var newPlayerName = settingsPlayerNameInput.value.trim();
+
+  if (newPlayerName === "") {
+    alert("Пожалуйста, введите имя персонажа.");
+    return;
+  }
+
   HideElement(settingsPlayerNameInput);
   HideElement(settingsSaveButton);
 
   ShowElement(settingsPlayerNameSpan);
   ShowElement(settingsEditButton);
 
-  var newPlayerName = settingsPlayerNameInput.value;
-
   localStorage.setItem(localStoragePlayerName, newPlayerName);
 
-  settingsPlayerNameSpan.innerHTML = newPlayerName;
+  updatePlayerNameDisplays(newPlayerName);
 });
 
 editAvatarButton.addEventListener("click", function (event) {
@@ -112,3 +145,4 @@ function HideElement(element) {
 function ShowElement(element) {
   element.classList.remove("hidden");
 }
+
