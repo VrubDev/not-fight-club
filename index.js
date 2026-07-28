@@ -84,7 +84,7 @@ userIcon.addEventListener("click", function (event) {
 
   headerTitle.innerHTML = "Character";
 
-  var playerName = localStorage.getItem(localStoragePlayerName);
+  const playerName = localStorage.getItem(localStoragePlayerName);
   if (playerName) {
     updatePlayerNameDisplays(playerName);
   }
@@ -97,7 +97,7 @@ settingsIcon.addEventListener("click", function (event) {
 
   headerTitle.innerHTML = "Settings";
 
-  var playerName = localStorage.getItem(localStoragePlayerName);
+  const playerName = localStorage.getItem(localStoragePlayerName);
   if (playerName) {
     updatePlayerNameDisplays(playerName);
   }
@@ -110,13 +110,13 @@ settingsEditButton.addEventListener("click", function (event) {
   ShowElement(settingsPlayerNameInput);
   ShowElement(settingsSaveButton);
 
-  var playerName = localStorage.getItem(localStoragePlayerName);
+  const playerName = localStorage.getItem(localStoragePlayerName);
 
   settingsPlayerNameInput.value = playerName || "";
 });
 
 settingsSaveButton.addEventListener("click", function (event) {
-  var newPlayerName = settingsPlayerNameInput.value.trim();
+  const newPlayerName = settingsPlayerNameInput.value.trim();
 
   if (newPlayerName === "") {
     alert("Пожалуйста, введите имя персонажа.");
