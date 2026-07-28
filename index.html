@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Not Fight Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <div class="registration">
+    <div class="vignette"></div>
+    <div class="form-container">
+      <h1>Create your Character</h1>
+      <div class="input-group">
+        <label class="input-label" for="name">Character name</label>
+        <input class="nameInput" type="text" placeholder="Enter name..." id="name" />
+      </div>
+      <button class="characterForm" type="submit">Create Character</button>
+    </div>
+    <footer class="start-screen-footer">
+      <p>Inspired by Clair Obscur: Expedition 33. Spoiler-free experience.</p>
+      <p class="disclaimer">
+        All rights belong to Sandfall Interactive. Made for educational
+        purposes.
+      </p>
+    </footer>
+  </div>
+
+  <div class="mainScreen hidden">
+    <div class="background-blur"></div>
+    <header>
+      <div class="header-title">Main</div>
+      <div class="header-icons">
+        <ul>
+          <li>
+            <img class="home-icon" src="./assets/icon/free-icon-home-4211162.png" alt="Icon" />
+          </li>
+          <li>
+            <img class="user-icon" src="./assets/icon/free-icon-user-456283.png" alt="Icon" />
+          </li>
+          <li>
+            <img class="settings-icon" src="./assets/icon/free-icon-settings-126472.png" alt="Icon" />
+          </li>
+        </ul>
+      </div>
+    </header>
+    <main>
+      <div class="mainScreen-start">
+        <button class="startBattle">Fight!</button>
+      </div>
+      <div class="battle-screen hidden">
+        <div class="battle-container">
+          <div class="battle-arena">
+            <div class="fighter-card player-fighter">
+              <h3 class="fighter-name" id="battlePlayerName">Player</h3>
+              <div class="avatar-frame">
+                <img class="fighter-avatar" id="battlePlayerAvatar"
+                  src="./assets/img/avatar/98f72ac4505189e5e644030762637231.jpg" alt="Player Avatar" />
+              </div>
+              <div class="hp-bar-wrapper">
+                <div class="hp-bar-fill player-hp-fill" style="width: 100%;"></div>
+                <span class="hp-text" id="battlePlayerHpText">100 / 100 HP</span>
+              </div>
+            </div>
+
+            <div class="combat-panel">
+              <div class="vs-badge">VS</div>
+              <div class="zone-selector">
+                <div class="zone-column">
+                  <h4 class="zone-title">Attack (Pick 1)</h4>
+                  <div class="zone-buttons attack-zones">
+                    <button class="zone-btn" data-type="attack" data-zone="head">Head</button>
+                    <button class="zone-btn" data-type="attack" data-zone="chest">Chest</button>
+                    <button class="zone-btn" data-type="attack" data-zone="belly">Belly</button>
+                    <button class="zone-btn" data-type="attack" data-zone="legs">Legs</button>
+                    <button class="zone-btn" data-type="attack" data-zone="feet">Feet</button>
+                  </div>
+                </div>
+                <div class="zone-column">
+                  <h4 class="zone-title">Defense (Pick 2)</h4>
+                  <div class="zone-buttons defense-zones">
+                    <button class="zone-btn" data-type="defense" data-zone="head">Head</button>
+                    <button class="zone-btn" data-type="defense" data-zone="chest">Chest</button>
+                    <button class="zone-btn" data-type="defense" data-zone="belly">Belly</button>
+                    <button class="zone-btn" data-type="defense" data-zone="legs">Legs</button>
+                    <button class="zone-btn" data-type="defense" data-zone="feet">Feet</button>
+                  </div>
+                </div>
+              </div>
+              <button class="strike-button" id="strikeBtn" disabled>Strike!</button>
+            </div>
+
+            <div class="fighter-card opponent-fighter">
+              <h3 class="fighter-name" id="battleOpponentName">Opponent</h3>
+              <div class="avatar-frame">
+                <img class="fighter-avatar" id="battleOpponentAvatar"
+                  src="./assets/img/avatar/0da5f67dc438956b6fd4a3b3a4879923.jpg" alt="Opponent Avatar" />
+              </div>
+              <div class="hp-bar-wrapper">
+                <div class="hp-bar-fill opponent-hp-fill" style="width: 100%;"></div>
+                <span class="hp-text" id="battleOpponentHpText">120 / 120 HP</span>
+              </div>
+              <span class="fighter-profile" id="battleOpponentProfile">Tank</span>
+            </div>
+          </div>
+
+          <div class="battle-log-panel">
+            <div class="log-header">Battle Chronicle</div>
+            <div class="battle-log" id="battleLog"></div>
+          </div>
+        </div>
+
+        <div class="battle-result-modal hidden" id="battleResultModal">
+          <div class="result-card">
+            <h2 class="result-title" id="resultTitle">VICTORY!</h2>
+            <p class="result-desc" id="resultDesc">You defeated your opponent in heroic combat.</p>
+            <div class="result-actions">
+              <button class="result-btn rematch-btn" id="rematchBtn">Fight Again</button>
+              <button class="result-btn main-menu-btn" id="mainMenuBtn">Main Menu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="character-screen hidden">
+        <div>
+          <h2 id="playerName">Character name</h2>
+          <img class="mainAvatar" src="./assets/img/avatar/98f72ac4505189e5e644030762637231.jpg" alt="Аватар" />
+          <div class="stats">
+            <p>Wins: <span id="wins">0</span></p>
+            <p>Losses: <span id="losses">0</span></p>
+          </div>
+          <button class="editAvatar-button">Change avatar</button>
+        </div>
+
+        <div class="popup-overlay hidden">
+          <div class="popup">
+            <div class="popup-top">
+              <h3>Сhoose your new avatar!</h3>
+              <span class="close-button">&times;</span>
+            </div>
+
+            <div class="avatar-options">
+              <img class="AvatarImage" src="./assets/img/avatar/8be8a5394370adec8da50302123432b1.jpg" alt="Avatar 1" />
+              <img class="AvatarImage" src="./assets/img/avatar/98f72ac4505189e5e644030762637231.jpg" alt="Avatar 2" />
+              <img class="AvatarImage" src="./assets/img/avatar/e98a137a386c5aabcd5bf7dc90f26e15.jpg" alt="Avatar 3" />
+              <img class="AvatarImage" src="./assets/img/avatar/f21d2e4162567f2f160197d377c5d948.jpg" alt="Avatar 4" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-screen hidden">
+        <div class="settings-card">
+          <div class="settings-field">
+            <label class="settings-label">Player Name:</label>
+            <span class="settings-playerNameSpan"></span>
+            <input type="text" name="settings-playerName" class="settings-playerNameInput hidden" />
+          </div>
+          <div class="settings-actions">
+            <button class="settings-editButton">Edit</button>
+            <button class="settings-saveButton hidden">Save</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="./index.js"></script>
+</body>
+
+</html>
